@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>IEEE CIBCB 2026 Special Session – PATH-I (Precision AI and Technological Healthcare Informatics)</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Favicon (keep or replace path as needed) -->
+  <link rel="icon" type="image/x-icon" href="/static/assets/img/portfolio/mamatjan1.png" />
+
+  <!-- Font Awesome -->
+  <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+
+  <!-- Google Fonts (medical/clinical feel) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Precision-Medical Theme ====== */
+    :root{
+      --ink:#0b1f2a;              /* deep clinical navy */
+      --muted:#5b6b78;
+      --bg:#f6fbff;               /* light medical blue */
+      --card:#ffffff;
+      --line:#d7e7f3;
+      --brand:#0ea5a8;            /* teal */
+      --brand2:#2563eb;           /* blue */
+      --accent:#10b981;           /* health green */
+      --shadow: 0 10px 30px rgba(11,31,42,.08);
+      --radius: 16px;
+    }
+
+    body{
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(14,165,168,.12), transparent 60%),
+                  radial-gradient(1200px 600px at 80% 0%, rgba(37,99,235,.10), transparent 60%),
+                  var(--bg);
+      color: var(--ink);
+    }
+
+    h1,h2,h3,h4{
+      font-family: 'DM Sans', 'Inter', sans-serif;
+      letter-spacing: .2px;
+    }
+
+    .page-section{
+      padding: 4.5rem 0;
+    }
+
+    /* Navbar */
+    .navbar{
+      background: linear-gradient(90deg, rgba(11,31,42,.98), rgba(5,43,61,.98));
+      box-shadow: 0 8px 22px rgba(11,31,42,.18);
+    }
+    .navbar .navbar-brand{
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .navbar .nav-link{
+      font-weight: 600;
+      opacity: .92;
+    }
+    .navbar .nav-link:hover{
+      opacity: 1;
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    /* Masthead */
+    .masthead{
+      padding-top: 8.5rem;
+      padding-bottom: 3.5rem;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.45rem .75rem;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.9);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    .hero-title{
+      font-weight: 800;
+      line-height: 1.12;
+    }
+
+    .hero-subtitle{
+      color: var(--muted);
+    }
+
+    /* Divider */
+    .divider-custom{
+      margin: 1.25rem 0 1.75rem;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap: 1rem;
+    }
+    .divider-custom-line{
+      width:100%;
+      max-width: 7.5rem;
+      height: 0.25rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+      opacity: .9;
+    }
+    .divider-custom-icon{
+      font-size: 1.2rem;
+      color: var(--brand);
+      filter: drop-shadow(0 6px 10px rgba(14,165,168,.15));
+    }
+
+    /* Section headings */
+    .section-title{
+      font-weight: 800;
+    }
+    .section-lead{
+      color: var(--muted);
+    }
+
+    /* Cards */
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-title{
+      font-weight: 800;
+    }
+
+    /* “Clinical” chips */
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.35rem .65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .85rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.9);
+      color: var(--muted);
+    }
+    .chip i{ color: var(--brand); }
+
+    /* Organizer photos (smaller + clear + consistent) */
+    .organizer-photo{
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 16px;
+      display:block;
+      margin: 18px auto 10px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 18px rgba(11,31,42,.10);
+    }
+
+    img{
+      image-rendering: auto;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+
+    .photo-credit{
+      font-size: .85rem;
+      color: var(--muted);
+      background: rgba(246,251,255,.7);
+      border-top: 1px solid var(--line);
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+    }
+
+    /* Background alternation */
+    .bg-soft{
+      background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Buttons */
+    .btn-brand{
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 10px 18px rgba(37,99,235,.15);
+    }
+    .btn-brand:hover{
+      filter: brightness(1.02);
+      color: #fff;
+    }
+
+    /* Footer */
+    footer.footer{
+      background: linear-gradient(90deg, rgba(11,31,42,.98), rgba(5,43,61,.98));
+    }
+    footer.footer small{
+      opacity: .92;
+    }
+
+    a{ color: var(--brand2); }
+    a:hover{ color: var(--brand); }
+  </style>
+</head>
+
+<body id="page-top">
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg text-uppercase fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand text-white" href="#page-top">IEEE CIBCB 2026</a>
+
+      <button class="navbar-toggler text-uppercase fw-bold bg-primary text-white rounded" type="button"
+        data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive"
+        aria-expanded="false" aria-label="Toggle navigation">
+        Menu <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#abstract">Abstract</a></li>
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#description">Description</a></li>
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#organizers">Organisers</a></li>
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#pc">Program Committee</a></li>
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#conference">Conference Website</a></li>
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#bios">Biographies</a></li>
+          <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded text-white" href="#webpage">Track Webpage</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Masthead -->
+  <header class="masthead text-center">
+    <div class="container">
+      <div class="hero-badge mb-3">
+        <i class="fa-solid fa-dna"></i>
+        Precision Medicine • AI • Health Informatics
+      </div>
+
+      <h1 class="hero-title text-uppercase mb-2">Special Session : Precision AI and Technological Healthcare Informatics (PATH-I)</h1>
+     <h4 class="hero-subtitle mb-3">Precision AI and Technological Healthcare Informatics (PATH-I)</h4>
+
+     
+           <!-- Conference Website -->
+  <section class="page-section" id="conference">
+    <div class="container text-center">
+      <h2 class="text-uppercase section-title">Conference Website</h2>
+    <div class="divider-custom my-4">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <p class="section-lead mb-3">
+        Visit the official IEEE CIBCB 2026 website for submission guidelines, important dates, registration, and venue details:
+      </p>
+
+      <a href="https://cibcb2026.dib.uth.gr/" target="_blank" rel="noopener" class="btn btn-brand btn-lg">
+        <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>
+        https://cibcb2026.dib.uth.gr/
+      </a>
+    </div>
+  </section>
+      </p>
+
+      <div class="mt-3">
+        <span class="chip me-2"><i class="fa-solid fa-microscope"></i> Bioinformatics</span>
+        <span class="chip me-2"><i class="fa-solid fa-stethoscope"></i> Clinical AI</span>
+        <span class="chip"><i class="fa-solid fa-shield-heart"></i> Trustworthy Systems</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract -->
+  <section class="page-section" id="abstract">
+    <div class="container">
+      <h2 class="text-center text-uppercase section-title">Special Session Abstract</h2>
+      <div class="divider-custom">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-dna"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <p>
+        As Artificial Intelligence (AI) drastically reshapes industries globally, its impact on precision healthcare
+        and informatics is vital. Moving beyond traditional approaches, AI facilitates faster and more accurate
+        diagnostics, optimized treatment plans, and intelligent healthcare management, consequently enhancing
+        patient outcomes and quality of care.
+      </p>
+
+      <p class="mb-0">
+        This special track aims to bring together researchers, clinicians, data scientists, and industry experts to
+        present and discuss the latest research in AI-powered healthcare systems. The session focuses on the structural
+        and computational foundations of medical intelligence, from deep learning in medical imaging to predictive
+        modeling for disease detection.
+      </p>
+    </div>
+  </section>
+
+  <!-- Description -->
+  <section class="page-section bg-soft" id="description">
+    <div class="container">
+      <h2 class="text-center text-uppercase section-title">Special Session Description</h2>
+      <div class="divider-custom">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-microscope"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <div class="row g-4 mt-2">
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fa-solid fa-bullseye me-2" style="color:var(--brand)"></i>Motivations</h4>
+              <p class="card-text mb-0">
+                The session is motivated by the critical need to move beyond traditional medical approaches by utilizing AI
+                to facilitate faster diagnostics and intelligent management systems.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fa-solid fa-flag-checkered me-2" style="color:var(--brand2)"></i>Objectives</h4>
+              <p class="card-text mb-0">
+                PATH-I aims to address key challenges in healthcare by showcasing innovative solutions and highlighting the
+                impact of cutting-edge technologies through real-world applications. It promotes interdisciplinary
+                collaboration by connecting computer science (AI and ML) with medical research and clinical practice.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fa-solid fa-sparkles me-2" style="color:var(--accent)"></i>Novelty</h4>
+              <p class="card-text mb-0">
+                This track emphasizes the architectural and engineering advances of Deep Learning, Neural Networks, and Generative AI models across a broad range of healthcare tasks. Beyond genomics and drug discovery, it addresses medical image and signal analysis, clinical decision support systems, disease risk prediction, personalized medicine, natural language processing for electronic health records, and hospital workflow optimization. The track also explores privacy-preserving and scalable AI solutions, including Federated Learning and trustworthy AI, enabling secure, distributed, and real-world healthcare data analysis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fa-solid fa-link me-2" style="color:var(--brand)"></i>Relevance to IEEE CIBCB 2026</h4>
+              <p class="card-text mb-0">
+                This track is highly relevant to the computational intelligence community as it covers high-impact fields such as
+                AI-based Clinical Decision Support Systems, NLP in Electronic Health Records, and Public Health Surveillance for
+                pandemic preparedness and outbreak prediction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-warning mt-4 mb-0" role="alert">
+        <strong>Note:</strong> Replace each <code>img src</code> with the official headshot URL or your local image path and ensure you have permission to use them.
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizers -->
+  <section class="page-section" id="organizers">
+    <div class="container">
+      <h2 class="text-center text-uppercase section-title">Special Session Organisers</h2>
+      <div class="divider-custom">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <div class="row g-4 mt-3">
+
+        <!-- Organizer 1 -->
+        <div class="col-lg-6">
+          <div class="card h-100 text-center">
+            <img src="ProNabeel.jpg" class="organizer-photo" alt="Prof. Nabeel Al Yateem">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Prof. Nabeel AL Yateem <span class="badge bg-secondary ms-2">Honorary Chair</span></h5>
+              <p class="mb-1"><strong>Affiliation:</strong> University of Sharjah, UAE</p>
+              <p class="mb-0"><strong>Email:</strong> <a href="mailto:nalyateem@sharjah.ac.ae">nalyateem@sharjah.ac.ae</a></p>
+            </div>
+            <div class="card-footer photo-credit">
+              Photo © Prof. Nabeel AL Yateem / University of Sharjah (used with permission)
+            </div>
+          </div>
+        </div>
+
+        <!-- Organizer 2 -->
+        <div class="col-lg-6">
+          <div class="card h-100 text-center">
+            <img src="Samia.png" class="organizer-photo" alt="Dr. Samia Kouki">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Dr. Samia Kouki <span class="badge bg-primary ms-2">Co-chair</span></h5>
+              <p class="mb-1"><strong>Affiliation:</strong> Higher Colleges of Technology, UAE</p>
+              <p class="mb-0"><strong>Email:</strong> <a href="mailto:skouki@hct.ac.ae">skouki@hct.ac.ae</a></p>
+            </div>
+            <div class="card-footer photo-credit">
+              Photo © Dr. Samia Kouki / Higher Colleges of Technology (used with permission)
+            </div>
+          </div>
+        </div>
+
+        <!-- Organizer 3 -->
+        <div class="col-lg-6">
+          <div class="card h-100 text-center">
+            <img src="Nacim.jpg" class="organizer-photo" alt="Dr. Nacim Yanes">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Dr. Nacim Yanes <span class="badge bg-primary ms-2">Co-chair</span></h5>
+              <p class="mb-1"><strong>Affiliation:</strong> University of Gabes, ISGGB, Tunisia / UMA RIADI (LR99ES26), Tunisia</p>
+              <p class="mb-0"><strong>Email:</strong> <a href="mailto:Nacim.yanes@ensi-uma.tn">Nacim.yanes@ensi-uma.tn</a></p>
+            </div>
+            <div class="card-footer photo-credit">
+              Photo © Dr. Nacim Yanes (used with permission)
+            </div>
+          </div>
+        </div>
+
+        <!-- Organizer 4 -->
+        <div class="col-lg-6">
+          <div class="card h-100 text-center">
+            <img src="Malika.png" class="organizer-photo" alt="Dr. Malika Charrad">
+            <div class="card-body">
+              <h5 class="card-title mb-1">Dr. Malika Charrad <span class="badge bg-primary ms-2">Co-chair</span></h5>
+              <p class="mb-1"><strong>Affiliation:</strong> University of Paris-Panthéon-Assas, France</p>
+              <p class="mb-0"><strong>Email:</strong> <a href="mailto:malika.charrad@efrei.fr">malika.charrad@efrei.fr</a></p>
+            </div>
+            <div class="card-footer photo-credit">
+              Photo © Dr. Malika Charrad / EFREI Paris (used with permission)
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="alert alert-secondary mt-4 mb-0" role="alert">
+        <strong>Primary Contact:</strong> Dr. Samia Kouki —
+        <a href="mailto:skouki@hct.ac.ae">skouki@hct.ac.ae</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Program Committee -->
+  <section class="page-section bg-soft" id="pc">
+    <div class="container">
+      <h2 class="text-center text-uppercase section-title">Program Committee</h2>
+      <div class="divider-custom">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-people-group"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <p class="section-lead text-center mb-4">
+        Program Committee members for the Special Session : Precision AI and Technological Healthcare Informatics (PATH-I) 
+      </p>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Prof. Wadii Boulila</strong><span class="text-muted">Prince Sultan University, KSA</span></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Prof. Nor Shahriza Abdul Karim</strong><span class="text-muted">Prince Sultan University, KSA</span></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Prof. Mondher Maddouri</strong><span class="text-muted">University of Paris-Panthéon-Assas, France</span></div></div>
+
+  
+
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Dr. Heba Khalil</strong><span class="text-muted">University of Sharjah, UAE</span></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Dr. Fatma Ahmed</strong><span class="text-muted">University of Sharjah, UAE</span></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Dr. Mano Joseph Mathew</strong><span class="text-muted">Université Paris Panthéon-Assas, France</span></div></div>
+
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Dr. Ilyes Jenhani</strong><span class="text-muted">University of Doha for Science and Technology, Qatar</span></div></div>
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Dr. Lilia Sfaxi</strong><span class="text-muted">University of Carthage, Tunisia</span></div></div>
+       
+
+        <div class="col-md-6 col-lg-4"><div class="card h-100 p-3"><strong>Dr. Thompson Stephan</strong><span class="text-muted">Gulf Medical University, UAE</span></div></div>
+       
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Biographies -->
+  <section class="page-section bg-soft" id="bios">
+    <div class="container">
+      <h2 class="text-center text-uppercase section-title">Short Biographies</h2>
+      <div class="divider-custom">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <div class="accordion mt-3" id="bioAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="bioOneHeading">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#bioOne"
+              aria-expanded="true" aria-controls="bioOne">
+              Prof. Nabeel AL Yateem
+            </button>
+          </h2>
+          <div id="bioOne" class="accordion-collapse collapse show" aria-labelledby="bioOneHeading"
+            data-bs-parent="#bioAccordion">
+            <div class="accordion-body">
+              Prof. Nabeel AL Yateem is Professor and Chair of the Nursing Department at the College of Health Sciences,
+              University of Sharjah, and Adjunct Professor at Charles Sturt University, Australia. He holds a Ph.D. in
+              Children and Adolescents Health Nursing from the University of Galway, Ireland. His research has been supported
+              by grants from the Irish Hospice Foundation, Al Jalila Foundation, and the University of Sharjah. He also serves
+              on the editorial boards of journals including the Scandinavian Journal of Caring Sciences and the Journal of
+              Pediatric Nursing. His work reflects a strong commitment to advancing nursing practice, education, and global
+              research collaboration. Prof. Al-Yateem has extensive experience in pediatric health, research, and education.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="bioTwoHeading">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bioTwo"
+              aria-expanded="false" aria-controls="bioTwo">
+              Dr. Samia Kouki
+            </button>
+          </h2>
+          <div id="bioTwo" class="accordion-collapse collapse" aria-labelledby="bioTwoHeading"
+            data-bs-parent="#bioAccordion">
+            <div class="accordion-body">
+              Dr. Samia Kouki is a faculty member and researcher at the Higher Colleges of Technology, UAE, with a focus on AI
+              applications in healthcare. Her research focuses on artificial intelligence, cloud computing, and digital
+              transformation, with particular interest in AI-driven systems for healthcare, education, and sustainability.
+              She has published several scientific papers in various international journals and conferences.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="bioThreeHeading">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bioThree"
+              aria-expanded="false" aria-controls="bioThree">
+              Dr. Nacim Yanes
+            </button>
+          </h2>
+          <div id="bioThree" class="accordion-collapse collapse" aria-labelledby="bioThreeHeading"
+            data-bs-parent="#bioAccordion">
+            <div class="accordion-body">
+              Dr. Nacim YANES is an Assistant Professor of Computer Science Applied to Management and a research member of the RIADI Laboratory at the National School of Computer Sciences (ENSI), University of Manouba, Tunisia. He is currently a faculty member at the Higher Institute of Management of Gabes (ISGGB), University of Gabes.
+From 2017 to 2022, Dr. Yanes held a faculty position at Jouf University, Saudi Arabia. During this period, he also served as Program and Quality Coordinator for the Information Systems program, where he chaired the ABET and NCAAA accreditation committees and played a key role in quality assurance and curriculum development.
+He holds a Master’s degree from the Higher Institute of Management of Tunis (ISG-Tunis) and a Ph.D. in Computer Science from ENSI. His research interests include AI & Machine Learning, Recommender Systems, Educational Technologies & Serious Games, Semantic Data & Intelligent Information Systems, and Software Engineering Tools and Support Systems. An active mentor and researcher, Dr. Yanes co-supervises several Ph.D. and Master’s theses and has published widely in reputable international journals and conference proceedings.
+.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="bioFourHeading">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bioFour"
+              aria-expanded="false" aria-controls="bioFour">
+              Dr. Malika Charrad
+            </button>
+          </h2>
+          <div id="bioFour" class="accordion-collapse collapse" aria-labelledby="bioFourHeading"
+            data-bs-parent="#bioAccordion">
+            <div class="accordion-body">
+              Dr. Malika Charrad is an Associate Professor of Computer Science and the Head of the Data &amp; AI Program at EFREI Paris- Université Paris-Panthéon-Assas, France. She received her Ph.D. in Computer Science from Conservatoire National des Arts et Métiers (CNAM, Paris), in collaboration with INRIA Rocquencourt (France) and École Nationale des Sciences de l’Informatique (ENSI, Tunisia). She subsequently conducted postdoctoral research at Laval University, Canada. Her research focuses on Artificial Intelligence, with particular emphasis on Automatic and Incremental learning, Knowledge Graphs, Explainable AI (XAI), and Data-driven Decision-making, with applications in eSports analytics and Healthcare systems. She is actively involved in the scientific community as an author and reviewer for numerous high-impact international journals and conferences.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Track Webpage -->
+  <section class="page-section" id="webpage">
+    <div class="container">
+      <h2 class="text-center text-uppercase section-title">Track Webpage</h2>
+      <div class="divider-custom">
+        <div class="divider-custom-line"></div>
+        <div class="divider-custom-icon"><i class="fa-solid fa-globe"></i></div>
+        <div class="divider-custom-line"></div>
+      </div>
+
+      <div class="alert alert-info mb-0" role="alert">
+        To be established upon track approval.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (copyright) -->
+  <footer class="footer text-center text-white py-4">
+    <div class="container">
+      <small>
+        © 2026 IEEE CIBCB. All rights reserved.<br>
+        Organizer photos are © their respective owners and are used with permission (or for approved academic, non-commercial use).
+      </small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
